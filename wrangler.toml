@@ -1,0 +1,58 @@
+# CAB — Cloudflare Account Bot
+#
+# One-click install (Deploy to Cloudflare button in the README) uses
+# this file as-is: Cloudflare provisions the D1 database from the
+# binding below and runs migrations/ automatically. The button only
+# works once the repository is public; until then deploy with
+# `wrangler deploy` after `wrangler d1 create cab-db` and filling in
+# database_id locally (never commit a real id).
+#
+# Secrets are NEVER written here. The deploy form / `wrangler secret
+# put` asks for them:
+#   BOT_TOKEN        Telegram bot token from BotFather. Optional at
+#                    deploy time: if unset, open /setup on the Worker
+#                    URL once and enter it there (stored encrypted,
+#                    webhook registered automatically, page locks).
+#   WEBHOOK_SECRET   long random string; Telegram sends it back on
+#                    every webhook call and the bot verifies it.
+#   SETUP_CODE       long random one-time owner-claim code (>= 32
+#                    chars from a generator; claiming is disabled
+#                    below 16). Send it to the bot to become owner.
+#   CF_ACCOUNT_ID    optional default Cloudflare account id; accounts
+#                    can also be added inside the bot.
+#   CF_API_TOKEN     optional dedicated Cloudflare API token. If
+#                    unset, the owner enters it in the bot; it is
+#                    tested, then stored AES-GCM-encrypted in D1.
+#   TOKEN_KEY        optional but preferred: long random secret used
+#                    to derive the stored-token encryption key.
+#   UPDATE_CHECK_URL optional https address returning {"version":"x.y.z"}
+#                    JSON for the update check. Empty/unset = off
+#                    (the default until public release). The bot only
+#                    reads it and notifies; it never downloads code.
+#   UPDATE_GUIDE_URL optional https update-guide link shown to the owner.
+
+name = "cab"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# Hourly cron for the opt-in usage alert, worker-health check and
+# daily report. Light on the free plan: a few reads per run, and
+# messages only on threshold / transition / schedule.
+[triggers]
+crons = ["30 * * * *"] # :30 UTC = :00 Tehran
+
+keep_vars = true
+
+[vars]
+# Names the bot protects from itself (never delete/edit its own
+# Worker or database from inside the bot).
+CAB_WORKER_NAME = "cab"
+CAB_DB_NAME = "cab-db"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cab-db"
+# No database_id: Deploy to Cloudflare provisions the database.
+# For a manual wrangler deploy, add your own database_id locally.
+migrations_dir = "migrations"

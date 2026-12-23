@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="CAB logo">
+<title>CAB</title>
+<rect x="4" y="4" width="248" height="248" fill="#fff3d6" stroke="#111111" stroke-width="10"/>
+<g transform="translate(4 4) scale(0.9688)">
+<rect x="86" y="26" width="84" height="36" fill="#ff6b1a" stroke="#111111" stroke-width="9"/>
+<rect x="95" y="35" width="18" height="18" fill="#111111"/>
+<rect x="113" y="35" width="18" height="18" fill="#fffaf0"/>
+<rect x="131" y="35" width="18" height="18" fill="#111111"/>
+<rect x="149" y="35" width="18" height="18" fill="#fffaf0"/>
+<path d="M46 132 L68 70 L188 70 L210 132 Z" fill="#ffd02e" stroke="#111111" stroke-width="10" stroke-linejoin="miter"/>
+<path d="M66 122 L80 82 L176 82 L190 122 Z" fill="#2545e8" stroke="#111111" stroke-width="8" stroke-linejoin="miter"/>
+<rect x="122" y="82" width="12" height="40" fill="#111111"/>
+<rect x="28" y="130" width="200" height="70" fill="#ffd02e" stroke="#111111" stroke-width="10"/>
+<rect x="38" y="182" width="18" height="12" fill="#111111"/>
+<rect x="56" y="182" width="18" height="12" fill="#fffaf0"/>
+<rect x="74" y="182" width="18" height="12" fill="#111111"/>
+<rect x="92" y="182" width="18" height="12" fill="#fffaf0"/>
+<rect x="110" y="182" width="18" height="12" fill="#111111"/>
+<rect x="128" y="182" width="18" height="12" fill="#fffaf0"/>
+<rect x="146" y="182" width="18" height="12" fill="#111111"/>
+<rect x="164" y="182" width="18" height="12" fill="#fffaf0"/>
+<rect x="182" y="182" width="18" height="12" fill="#111111"/>
+<rect x="200" y="182" width="18" height="12" fill="#fffaf0"/>
+<rect x="44" y="144" width="34" height="26" fill="#fffaf0" stroke="#111111" stroke-width="8"/>
+<rect x="55" y="151" width="12" height="12" fill="#ff6b1a"/>
+<rect x="178" y="144" width="34" height="26" fill="#fffaf0" stroke="#111111" stroke-width="8"/>
+<rect x="189" y="151" width="12" height="12" fill="#ff6b1a"/>
+<rect x="102" y="144" width="52" height="30" fill="#111111"/>
+<rect x="112" y="150" width="6" height="18" fill="#fffaf0"/>
+<rect x="126" y="150" width="6" height="18" fill="#fffaf0"/>
+<rect x="140" y="150" width="6" height="18" fill="#fffaf0"/>
+<rect x="20" y="200" width="216" height="20" fill="#111111"/>
+<rect x="44" y="220" width="40" height="18" fill="#111111"/>
+<rect x="172" y="220" width="40" height="18" fill="#111111"/>
+</g></svg>
